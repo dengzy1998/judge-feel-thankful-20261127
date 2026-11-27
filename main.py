@@ -21,6 +21,10 @@ OUT = Path("/output/entry.txt")
 
 
 def main() -> None:
+    if not 1 <= len(TEXT) <= 1000:
+        raise ValueError(
+            f"entry text is {len(TEXT)} characters; the gate requires 1-1000"
+        )
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(TEXT, encoding="utf-8")
 
